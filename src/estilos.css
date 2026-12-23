@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/red-hat-text';
+
+@theme {
+  --font-sans: 'Red Hat Text Variable', system-ui, sans-serif;
+  --color-rosa: #f3bccb;
+  --color-rosa-claro: #fbeef2;
+  --color-rosa-viejo: #b9607a;
+  --color-tinta: #151113;
+  --color-gris: #655c60;
+  --color-linea: #dedadc;
+  --color-borde: #9a8d92;
+  --color-verde: #0d6b3c;
+  --color-rojo: #bd2418;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body { @apply bg-white font-sans text-[15px] text-tinta antialiased; }
+  button, select { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-tinta); outline-offset: 2px; }
+  .oscuro :focus-visible { outline-color: var(--color-rosa); }
+}
+
+@layer components {
+  .numeros { font-variant-numeric: tabular-nums; }
+  .titulo { @apply text-lg font-semibold; }
+  .subtitulo { @apply text-base font-semibold; }
+  .cuadro { @apply rounded-sm border border-linea bg-white; }
+  .cabecera { @apply border-b border-linea bg-[#f6f4f5] px-4 py-2.5 text-sm font-semibold; }
+  .bloque { @apply rounded-sm border border-linea p-4 sm:p-5; }
+  .fila { @apply px-4 py-2.5 hover:bg-rosa-claro; }
+  .campo { @apply min-h-11 w-full rounded-sm border border-borde bg-white px-3 text-base lg:min-h-10 lg:text-[15px]; }
+  .campo:focus { outline: 2px solid var(--color-tinta); outline-offset: -1px; }
+  .campo[aria-invalid='true'] { @apply border-rojo; }
+  .etiqueta { @apply mb-1.5 block text-sm font-medium; }
+  .error { @apply mt-1.5 text-sm font-medium text-rojo; }
+  .boton { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-borde bg-white px-3.5 text-sm font-medium whitespace-nowrap hover:bg-[#f6f4f5] lg:min-h-10; }
+  .boton-principal { @apply border-tinta bg-tinta text-white hover:bg-[#40353a]; }
+  .boton-peligro { @apply text-rojo; }
+  .enlace { @apply font-medium text-[#8f3f58] underline-offset-4 hover:underline; }
+}
+
+@media print {
+  @page { margin: 14mm; }
+  .no-imprimir { display: none !important; }
+  .mesa { background: none !important; padding: 0 !important; }
+  .hoja { box-shadow: none !important; padding: 0 !important; }
+  .hoja * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
